@@ -65,11 +65,9 @@ textarea.codearea{width:100%;min-height:190px;resize:vertical;border:1px solid #
 <div class="card ai-panel" style="margin-top:18px">
 <h2>🤖 AIで課題表を読み取り、一括登録</h2>
 <p class="muted">課題表の写真・PDF・スクリーンショットをAIに読み込ませ、下のプロンプトに沿ってJSON化します。AIの回答を貼り付けて検証し、複数の学習計画をまとめて登録できます。</p>
-<div class="row">
-<button class="primary" type="button" id="copyAiPrompt">AI用プロンプトをコピー</button>
-<button type="button" id="copyCheckCode">チェックコードをコピー</button>
-</div>
-<div class="field" style="margin-top:12px"><label>AIの回答（JSON）</label><textarea class="codearea" id="aiBulkInput" placeholder='{"plans":[{"subject":"数学","material":"問題集A","unitType":"page","start":1,"end":20,"startDate":"2026-12-26","endDate":"2027-01-05","note":"課題表から取り込み"}]}'></textarea></div>
+<div class="field" style="margin-top:12px"><label for="aiPromptDisplay">① AIに送る指示文</label><textarea class="codearea" id="aiPromptDisplay" readonly spellcheck="false" style="min-height:260px"></textarea><div class="muted">上の文章を選択してコピーし、課題表の画像・PDFと一緒にAIへ送ってください。</div></div>
+<div class="field" style="margin-top:12px"><label for="aiCheckCodeDisplay">② チェックコード（必要な場合）</label><textarea class="codearea" id="aiCheckCodeDisplay" readonly spellcheck="false" style="min-height:190px"></textarea><div class="muted">このコードは参考表示です。通常の一括登録では、下の「内容をチェック」ボタンがアプリ内で検証するため、AIに送る必要はありません。</div></div>
+<div class="field" style="margin-top:12px"><label>③ AIの回答（JSON）を貼り付け</label><textarea class="codearea" id="aiBulkInput" placeholder='{"plans":[{"subject":"数学","material":"問題集A","unitType":"page","start":1,"end":20,"startDate":"2026-12-26","endDate":"2027-01-05","note":"課題表から取り込み"}]}'></textarea></div>
 <div class="row" style="margin-top:10px"><button id="validateAi" type="button">① 内容をチェック</button><button class="green" id="applyAi" type="button" disabled>② 一括登録</button></div>
 <div id="aiCheckResult" class="statusline" aria-live="polite"></div>
 <div class="muted" style="margin-top:10px">対応形式：JSONの plans 配列。開始・終了量、教科、教材、開始日、期日を確認してから登録します。読み取り結果に誤りがないか、必ず元の課題表と照合してください。</div>
@@ -183,44 +181,8 @@ const AI_CHECK_CODE = `function validateStudyBloomImport(input) {
 }`;
 
 let validatedAiPlans = null;
-// Clipboard helper: Clipboard API first, then a legacy selection/execCommand fallback.
-async function copyToClipboard(text){
-  if(navigator.clipboard && window.isSecureContext){
-    try{await navigator.clipboard.writeText(text);return true}catch(e){}
-  }
-  const area=document.createElement('textarea');
-  area.value=text;area.setAttribute('readonly','');
-  area.style.position='fixed';area.style.left='-9999px';area.style.top='0';
-  document.body.appendChild(area);area.focus();area.select();area.setSelectionRange(0,area.value.length);
-  let ok=false;
-  try{ok=document.execCommand('copy')}catch(e){ok=false}
-  area.remove();
-  return ok;
-}
-$('copyAiPrompt').onclick=async()=>{
-  const ok=await copyToClipboard(AI_PROMPT);
-  $('aiCheckResult').textContent=ok
-    ?'✅ AI用プロンプトをコピーしました。課題表と一緒にAIへ送ってください。'
-    :'⚠️ 自動コピーできませんでした。下の「コピー用テキスト表示」から手動でコピーしてください。';
-  if(!ok)showCopyFallback('AI用プロンプト',AI_PROMPT);
-};
-$('copyCheckCode').onclick=async()=>{
-  const ok=await copyToClipboard(AI_CHECK_CODE);
-  $('aiCheckResult').textContent=ok
-    ?'✅ チェックコードをコピーしました。'
-    :'⚠️ 自動コピーできませんでした。コピー用テキストを表示します。';
-  if(!ok)showCopyFallback('チェックコード',AI_CHECK_CODE);
-};
-function showCopyFallback(title,text){
-  let panel=$('copyFallback');
-  if(!panel){panel=document.createElement('div');panel.id='copyFallback';panel.className='ai-panel';$('aiCheckResult').after(panel)}
-  panel.innerHTML='';
-  const heading=document.createElement('b');heading.textContent=title+'（手動コピー）';panel.appendChild(heading);
-  const hint=document.createElement('p');hint.className='muted';hint.textContent='テキスト欄をクリックして全選択し、Ctrl+C（スマートフォンは長押し→コピー）してください。';panel.appendChild(hint);
-  const area=document.createElement('textarea');area.className='codearea';area.value=text;area.rows=10;panel.appendChild(area);
-  const select=document.createElement('button');select.type='button';select.textContent='テキストを全選択';select.onclick=()=>{area.focus();area.select();area.setSelectionRange(0,area.value.length)};panel.appendChild(select);
-  area.focus();area.select();
-}
+$('aiPromptDisplay').value=AI_PROMPT;
+$('aiCheckCodeDisplay').value=AI_CHECK_CODE;
 $('validateAi').onclick=()=>{
   validatedAiPlans=null;$('applyAi').disabled=true;
   let result;
