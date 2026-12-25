@@ -183,8 +183,44 @@ const AI_CHECK_CODE = `function validateStudyBloomImport(input) {
 }`;
 
 let validatedAiPlans = null;
-$('copyAiPrompt').onclick=async()=>{try{await navigator.clipboard.writeText(AI_PROMPT);$('aiCheckResult').textContent='AI用プロンプトをコピーしました。課題表と一緒にAIへ送ってください。'}catch{$('aiBulkInput').value=AI_PROMPT;$('aiCheckResult').textContent='クリップボードを利用できません。プロンプトは入力欄に表示しました。'}};
-$('copyCheckCode').onclick=async()=>{try{await navigator.clipboard.writeText(AI_CHECK_CODE);$('aiCheckResult').textContent='チェックコードをコピーしました。'}catch{$('aiCheckResult').textContent='コピーできませんでした。ブラウザの権限を確認してください。'}};
+// Clipboard helper: Clipboard API first, then a legacy selection/execCommand fallback.
+async function copyToClipboard(text){
+  if(navigator.clipboard && window.isSecureContext){
+    try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  }
+  const area=document.createElement('textarea');
+  area.value=text;area.setAttribute('readonly','');
+  area.style.position='fixed';area.style.left='-9999px';area.style.top='0';
+  document.body.appendChild(area);area.focus();area.select();area.setSelectionRange(0,area.value.length);
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){ok=false}
+  area.remove();
+  return ok;
+}
+$('copyAiPrompt').onclick=async()=>{
+  const ok=await copyToClipboard(AI_PROMPT);
+  $('aiCheckResult').textContent=ok
+    ?'✅ AI用プロンプトをコピーしました。課題表と一緒にAIへ送ってください。'
+    :'⚠️ 自動コピーできませんでした。下の「コピー用テキスト表示」から手動でコピーしてください。';
+  if(!ok)showCopyFallback('AI用プロンプト',AI_PROMPT);
+};
+$('copyCheckCode').onclick=async()=>{
+  const ok=await copyToClipboard(AI_CHECK_CODE);
+  $('aiCheckResult').textContent=ok
+    ?'✅ チェックコードをコピーしました。'
+    :'⚠️ 自動コピーできませんでした。コピー用テキストを表示します。';
+  if(!ok)showCopyFallback('チェックコード',AI_CHECK_CODE);
+};
+function showCopyFallback(title,text){
+  let panel=$('copyFallback');
+  if(!panel){panel=document.createElement('div');panel.id='copyFallback';panel.className='ai-panel';$('aiCheckResult').after(panel)}
+  panel.innerHTML='';
+  const heading=document.createElement('b');heading.textContent=title+'（手動コピー）';panel.appendChild(heading);
+  const hint=document.createElement('p');hint.className='muted';hint.textContent='テキスト欄をクリックして全選択し、Ctrl+C（スマートフォンは長押し→コピー）してください。';panel.appendChild(hint);
+  const area=document.createElement('textarea');area.className='codearea';area.value=text;area.rows=10;panel.appendChild(area);
+  const select=document.createElement('button');select.type='button';select.textContent='テキストを全選択';select.onclick=()=>{area.focus();area.select();area.setSelectionRange(0,area.value.length)};panel.appendChild(select);
+  area.focus();area.select();
+}
 $('validateAi').onclick=()=>{
   validatedAiPlans=null;$('applyAi').disabled=true;
   let result;
