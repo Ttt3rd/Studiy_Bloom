@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf3f2">
+<title>Study Bloom｜学習計画・記録</title>
+<style>
+:root{--ink:#243b4a;--muted:#71838b;--bg:#f3f7f6;--card:#fff;--line:#e3ecea;--blue:#6b9db5;--green:#6ba995;--mint:#e5f3ee;--lav:#eeeafa;--peach:#fff0e7;--yellow:#fff6d9;--shadow:0 8px 28px #244b5510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 15px;background:#e8f1f3;color:#315263;font-weight:650}button.primary{background:#548fa4;color:white}button.green{background:#5f9f89;color:white}button.danger{background:#fff0ed;color:#a34f46}button.small{padding:6px 10px;font-size:.85rem}.wrap{max-width:1180px;margin:auto;padding:22px}.hero{background:linear-gradient(120deg,#e1f0ed,#eaf0fb 65%,#f8eee7);border-radius:24px;padding:26px 28px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:18px}.hero h1{margin:0;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:.02em}.hero p{margin:5px 0 0;color:#627a83}.date-pill{background:#ffffffa8;border:1px solid #fff;border-radius:14px;padding:10px 14px;white-space:nowrap;font-weight:700}.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 18px}.tabs button{white-space:nowrap;background:#e8efee;color:#607780}.tabs button.active{background:#365f70;color:white}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:1.12rem;margin:0 0 14px}.card h3{font-size:1rem;margin:0 0 8px}.muted{color:var(--muted);font-size:.9rem}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:.85rem;color:#637781;font-weight:650}.field input,.field select{width:100%;border:1px solid #dce7e5;border-radius:11px;padding:10px 11px;background:#fbfdfc;color:var(--ink);min-width:0}.field input:focus,.field select:focus{outline:2px solid #b9d9d2;border-color:#8bb9ac}.full{grid-column:1/-1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:#f4f8f7;border-radius:14px;padding:13px}.stat strong{display:block;font-size:1.35rem}.stat span{font-size:.78rem;color:var(--muted)}.progress{height:9px;background:#eaf0ef;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#7db7a2,#79a9c0);border-radius:99px}.message{background:linear-gradient(110deg,#f0f7f3,#f1f3fb);border-radius:15px;padding:14px 16px;margin-bottom:16px;color:#426675}.day{border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.task{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-top:1px solid #eef2f1;margin-top:8px}.task input{margin-top:5px;accent-color:#5c9d86}.task .desc{flex:1;min-width:0}.task.done .desc{text-decoration:line-through;color:#93a29f}.tag{font-size:.75rem;background:#eef5f3;padding:3px 8px;border-radius:99px;color:#58766f}.tag.late{background:#fff0e9;color:#a66a4c}.timer{background:#f3f7fb;border-radius:17px;padding:16px;text-align:center}.clock{font-size:2.6rem;font-weight:750;letter-spacing:.04em;font-variant-numeric:tabular-nums;margin:5px}.timer select{max-width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;background:white}.barrow{display:flex;align-items:center;gap:10px;margin:9px 0}.barrow .name{width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem}.barrow .progress{flex:1}.barrow b{font-size:.82rem;min-width:56px;text-align:right}.record{padding:10px 0;border-bottom:1px solid #edf1f0;display:flex;justify-content:space-between;gap:10px}.hidden{display:none!important}.notice{padding:10px 12px;border-radius:12px;background:#fff8e5;color:#806b35;font-size:.86rem}.empty{text-align:center;padding:24px;color:#82928f}.footer{padding:22px 0;text-align:center;color:#879692;font-size:.8rem}.photo-preview{width:100%;max-height:230px;object-fit:contain;background:#f5f8f7;border-radius:12px;margin-top:10px}
+textarea.codearea{width:100%;min-height:190px;resize:vertical;border:1px solid #dce7e5;border-radius:12px;padding:12px;background:#fbfdfc;color:var(--ink);font: .88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.ai-panel{background:#f5f8fb;border:1px solid #e2ebef;border-radius:15px;padding:15px;margin-top:16px}
+.statusline{font-size:.86rem;color:#58766f;margin-top:8px;min-height:1.4em}
+.section{display:none}.section.active{display:block}.rightcol{display:flex;flex-direction:column;gap:18px}
+@media(max-width:800px){.wrap{padding:13px}.grid{grid-template-columns:1fr}.hero{padding:20px;align-items:flex-start;flex-direction:column}.date-pill{align-self:flex-start}.card{padding:16px}}
+@media(max-width:440px){.fieldgrid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:1.15rem}.wrap{padding:10px}.hero{border-radius:18px}.card{border-radius:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div><h1>🌱 Study Bloom</h1><p>今日の一歩を、未来の自分の力に。</p></div><div class="date-pill" id="todayLabel"></div></header>
+<nav class="tabs" aria-label="メインメニュー">
+<button class="active" data-tab="home">今日の学習</button><button data-tab="plans">計画をつくる</button><button data-tab="records">学習記録・集計</button><button data-tab="backup">バックアップ</button>
+</nav>
+
+<section class="section active" id="home">
+<div class="grid">
+<div class="card">
+<div class="row between"><h2>☀️ 今日のTODO</h2><span class="tag" id="todayProgress">0 / 0 完了</span></div>
+<div class="message" id="cheer">小さな一歩から始めよう。今日の自分にできることを一つずつ。</div>
+<div id="todayTasks"></div>
+<div class="row" style="margin-top:14px"><button class="primary" onclick="showTab('plans')">＋ 学習計画を追加</button><button onclick="captureDay()">📷 今日の課題を画像にする</button></div>
+<div id="photoResult"></div>
+</div>
+<div class="rightcol">
+<div class="card"><h2>⏱ 学習タイマー</h2>
+<div class="field"><label>学習する教科・計画</label><select id="timerPlan"></select></div>
+<div class="field" style="margin-top:9px"><label>TODO（日付）</label><select id="timerTask"></select></div>
+<div class="timer" style="margin-top:12px"><div class="muted">計測時間</div><div class="clock" id="clock">00:00:00</div><div class="row" style="justify-content:center"><button class="green" id="timerStart">スタート</button><button id="timerStop">停止・保存</button><button class="small" id="timerReset">リセット</button></div></div>
+<div class="row" style="margin-top:12px"><div class="field" style="flex:1"><label>手動で記録（分）</label><input id="manualMinutes" type="number" min="1" placeholder="例：30"></div><button class="primary" style="align-self:end" id="manualSave">記録する</button></div>
+<p class="muted" id="timerHint">タイマーを停止すると学習記録に保存されます。</p>
+</div>
+<div class="card"><h2>📈 今日の学習時間</h2><div class="stats"><div class="stat"><strong id="todayMinutes">0分</strong><span>今日の合計</span></div><div class="stat"><strong id="timeGoalRate">0%</strong><span>時間目標達成率</span></div><div class="stat"><strong id="allMinutes">0分</strong><span>累計学習時間</span></div></div><div class="field"><label>1日の学習時間目標（分）</label><input id="goalMinutes" type="number" min="1" max="1440" value="120"></div><div class="progress" style="margin-top:10px"><i id="goalBar" style="width:0%"></i></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="plans">
+<div class="grid">
+<div class="card"><h2>🗓️ 学習計画をつくる</h2><p class="muted">範囲と期間を入力すると、日ごとのTODOを自動で割り振ります。</p>
+<form id="planForm">
+<div class="fieldgrid">
+<div class="field"><label>教科名</label><input id="subject" required placeholder="例：数学"></div>
+<div class="field"><label>テキスト・教材名</label><input id="material" required placeholder="例：問題集A"></div>
+<div class="field"><label>範囲の種類</label><select id="unitType"><option value="page">ページ</option><option value="unit">単元・問題数</option></select></div>
+<div class="field"><label>開始量</label><input id="rangeStart" type="number" min="1" value="1" required></div>
+<div class="field"><label>終了量</label><input id="rangeEnd" type="number" min="1" value="60" required></div>
+<div class="field"><label>開始日</label><input id="startDate" type="date" required></div>
+<div class="field"><label>目標期日</label><input id="endDate" type="date" required></div>
+<div class="field full"><label>メモ（任意）</label><input id="planNote" placeholder="例：苦手な章を重点的に"></div>
+</div><div class="row" style="margin-top:15px"><button class="primary" type="submit">日割りTODOを生成</button><span class="muted" id="planPreview"></span></div>
+</form></div>
+<div class="card"><h2>📚 登録済みの計画</h2><div id="planList"></div></div>
+</div>
+<div class="card ai-panel" style="margin-top:18px">
+<h2>🤖 AIで課題表を読み取り、一括登録</h2>
+<p class="muted">課題表の写真・PDF・スクリーンショットをAIに読み込ませ、下のプロンプトに沿ってJSON化します。AIの回答を貼り付けて検証し、複数の学習計画をまとめて登録できます。</p>
+<div class="row">
+<button class="primary" type="button" id="copyAiPrompt">AI用プロンプトをコピー</button>
+<button type="button" id="copyCheckCode">チェックコードをコピー</button>
+</div>
+<div class="field" style="margin-top:12px"><label>AIの回答（JSON）</label><textarea class="codearea" id="aiBulkInput" placeholder='{"plans":[{"subject":"数学","material":"問題集A","unitType":"page","start":1,"end":20,"startDate":"2026-12-26","endDate":"2027-01-05","note":"課題表から取り込み"}]}'></textarea></div>
+<div class="row" style="margin-top:10px"><button id="validateAi" type="button">① 内容をチェック</button><button class="green" id="applyAi" type="button" disabled>② 一括登録</button></div>
+<div id="aiCheckResult" class="statusline" aria-live="polite"></div>
+<div class="muted" style="margin-top:10px">対応形式：JSONの plans 配列。開始・終了量、教科、教材、開始日、期日を確認してから登録します。読み取り結果に誤りがないか、必ず元の課題表と照合してください。</div>
+</div>
+<div class="card" style="margin-top:18px"><h2>🔄 進捗の記録・再計算</h2><p class="muted">実際に進んだ量を記録すると、残り量を残り日数に再配分します。今日以降の未完了予定が更新されます。</p><div id="progressForms"></div></div>
+</section>
+
+<section class="section" id="records">
+<div class="grid">
+<div class="card"><h2>📊 学習時間の集計</h2><div class="stats"><div class="stat"><strong id="recordTotal">0分</strong><span>総学習時間</span></div><div class="stat"><strong id="recordDays">0日</strong><span>学習した日数</span></div><div class="stat"><strong id="recordAverage">0分</strong><span>1日平均</span></div></div><h3>教科別</h3><div id="subjectStats"></div></div>
+<div class="card"><h2>📅 日別の学習時間</h2><div id="dailyStats"></div></div>
+</div>
+<div class="card" style="margin-top:18px"><div class="row between"><h2>📝 学習記録一覧</h2><button class="small" onclick="clearRecords()">記録をすべて削除</button></div><div id="recordList"></div></div>
+</section>
+
+<section class="section" id="backup">
+<div class="grid">
+<div class="card"><h2>💾 データのバックアップ</h2><p>計画・日ごとの進捗・学習時間記録・設定をJSONファイルに保存できます。</p><button class="primary" id="exportBtn">JSONを書き出す</button><p class="muted">定期的にバックアップを保存しておくと安心です。</p></div>
+<div class="card"><h2>📂 バックアップの読み込み</h2><p>以前に書き出したJSONファイルを読み込みます。現在のデータは読み込んだ内容に置き換わります。</p><input type="file" id="importFile" accept="application/json,.json"><button class="danger" style="margin-top:12px" id="importBtn">選択したJSONを読み込む</button><p class="muted" id="backupStatus"></p></div>
+</div>
+<div class="card" style="margin-top:18px">
+<h2>☁️ Dropbox連携</h2>
+<p class="muted">Dropboxアカウントを接続すると、学習データのバックアップJSONをDropboxへ保存・復元できます。GitHub Pagesでも動作するOAuth 2.0 PKCE方式です。</p>
+<div class="fieldgrid">
+<div class="field full"><label>Dropbox App Key</label><input id="dropboxAppKey" autocomplete="off" placeholder="Dropbox Developer Consoleで発行したApp Key"></div>
+</div>
+<div class="row" style="margin-top:12px">
+<button class="primary" id="dropboxConnect">Dropboxに接続</button>
+<button class="green" id="dropboxUpload" disabled>Dropboxへバックアップ</button>
+<button id="dropboxDownload" disabled>Dropboxから復元</button>
+<button class="danger small" id="dropboxDisconnect" disabled>接続解除</button>
+</div>
+<div id="dropboxStatus" class="statusline" aria-live="polite">未接続です。初回のみDropbox App Keyの設定が必要です。</div>
+<div class="notice" style="margin-top:12px">設定手順：Dropbox App ConsoleでScoped access・App folderを選び、Permissionsで <b>files.content.read</b> と <b>files.content.write</b> を有効化します。OAuth 2のRedirect URIsに、このページのURL（GitHub PagesのURL）を完全一致で登録してください。App Keyを入力して接続します。</div>
+<p class="muted">安全のためApp Secretは使用しません。アクセストークンはこのブラウザのセッション中だけ保持します。再訪時は再接続してください。Dropboxにはアプリ専用フォルダ内の <code>study-bloom-backup.json</code> として保存します。</p>
+</div>
+<div class="card" style="margin-top:18px"><h2>ℹ️ このアプリについて</h2><p class="muted">学習データはこのブラウザのLocalStorageに保存されます。Dropbox連携を設定すると、利用者の操作でバックアップJSONをDropboxへ保存・復元できます。GitHub Pagesでは静的サイトとして動作します。</p><div class="notice">写真出力は、今日の課題状況をPNG画像として端末に保存します。画像には教科・教材・予定量・完了状況が含まれます。</div></div>
+</section>
+<footer class="footer">Study Bloom · Your steady steps matter. 🌿</footer>
+</div>
+<script>
+const KEY='studyBloom.v1';
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const addDays=(s,n)=>{let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('sv-SE')};
+const fmtDate=s=>{let d=new Date(s+'T12:00:00');return `${d.getMonth()+1}/${d.getDate()} (${['日','月','火','水','木','金','土'][d.getDay()]})`};
+const uid=()=>Math.random().toString(36).slice(2,10);
+let data=load(), elapsed=0, startedAt=null, ticker=null;
+function blank(){return {plans:[],logs:[],goal:120}}
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function unitLabel(p){return p.unitType==='page'?'ページ':'単元'}
+function planTotal(p){return p.end-p.start+1}
+function fmtMin(n){return Math.floor(n/60)>0?`${Math.floor(n/60)}時間${n%60}分`:`${n}分`}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));render()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function splitRange(total,days){let a=[],base=Math.floor(total/days),rem=total%days;for(let i=0;i<days;i++)a.push(base+(i<rem?1:0));return a}
+function makeSchedule(p,fromDate,remaining){
+ let days=Math.max(1,Math.round((new Date(p.endDate+'T12:00:00')-new Date(fromDate+'T12:00:00'))/86400000)+1);
+ let vals=splitRange(remaining,days),cursor=p.nextUnit;
+ for(let i=0;i<days;i++){let date=addDays(fromDate,i),old=p.tasks.find(t=>t.date===date);let amount=vals[i];p.tasks=p.tasks.filter(t=>t.date!==date);p.tasks.push({id:uid(),date,from:amount?cursor:null,to:amount?cursor+amount-1:null,planned:amount,actual:old?.actual||0,done:old?.done||false});cursor+=amount}
+ p.tasks.sort((a,b)=>a.date.localeCompare(b.date));
+}
+document.getElementById('planForm').onsubmit=e=>{e.preventDefault();let p={id:uid(),subject:subject.value.trim(),material:material.value.trim(),unitType:unitType.value,start:+rangeStart.value,end:+rangeEnd.value,startDate:startDate.value,endDate:endDate.value,note:planNote.value,created:today(),nextUnit:+rangeStart.value,tasks:[]};
+ if(p.end<p.start||p.endDate<p.startDate){alert('範囲または日付を確認してください。');return}
+ let total=planTotal(p),days=Math.round((new Date(p.endDate+'T12:00:00')-new Date(p.startDate+'T12:00:00'))/86400000)+1;
+ if(days<1){alert('期間を確認してください。');return}
+ makeSchedule(p,p.startDate,total);data.plans.push(p);save();e.target.reset();rangeStart.value=1;rangeEnd.value=60;
+// --- AI課題表一括取り込み ---
+const AI_PROMPT = `あなたは学習計画表のデータ化アシスタントです。添付された課題表の画像・PDF・表を読み取り、課題を教科・教材ごとの学習計画に整理してください。
+必ず次のJSONだけを出力し、前後に説明文やMarkdownコードフェンスを付けないでください。
+{
+  "plans": [
+    {
+      "subject": "教科名",
+      "material": "教材名・課題名",
+      "unitType": "page または unit",
+      "start": 1,
+      "end": 20,
+      "startDate": "YYYY-MM-DD",
+      "endDate": "YYYY-MM-DD",
+      "note": "表に書かれた補足（なければ空文字）"
+    }
+  ]
+}
+ルール:
+- ページ指定は unitType="page"、問題数・単元数・項目数は unitType="unit"。
+- start/endは整数。ページや番号の範囲は両端を含む。
+- 日付は表に明記された日付をYYYY-MM-DDにする。年が不明な場合は勝手に補完せず、確認が必要な課題としてJSONを出す前に質問する。
+- 表にない教科名・教材名・ページ・日付を推測で作らない。
+- 1行に複数教科や複数教材がある場合は分ける。
+- 同じ教科・教材で範囲が連続していればまとめてもよい。異なる期日は別の計画にする。
+- 読み取れない箇所は推測しない。欠落情報があればJSONを作らず、確認事項を質問する。
+- startDateは今日以降または表の指定日、endDateは締切日。開始日と期日の両方を必ず設定する。`;
+
+const AI_CHECK_CODE = `function validateStudyBloomImport(input) {
+  const errors = [];
+  let obj;
+  try { obj = typeof input === "string" ? JSON.parse(input) : input; }
+  catch { return { ok:false, errors:["JSONとして読み取れません"] }; }
+  if (!obj || !Array.isArray(obj.plans) || obj.plans.length === 0)
+    return { ok:false, errors:["plans配列がありません、または空です"] };
+  obj.plans.forEach((p, i) => {
+    const n = i + 1, date = s => /^\\d{4}-\\d{2}-\\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+    if (!p.subject || typeof p.subject !== "string") errors.push(n+"件目: subjectが必要");
+    if (!p.material || typeof p.material !== "string") errors.push(n+"件目: materialが必要");
+    if (!["page","unit"].includes(p.unitType)) errors.push(n+"件目: unitTypeはpage/unit");
+    if (!Number.isInteger(p.start) || !Number.isInteger(p.end) || p.start < 1 || p.end < p.start) errors.push(n+"件目: start/endの範囲が不正");
+    if (!date(p.startDate) || !date(p.endDate) || p.endDate < p.startDate) errors.push(n+"件目: 日付が不正");
+  });
+  return { ok:errors.length===0, errors, count:obj.plans.length };
+}`;
+
+let validatedAiPlans = null;
+$('copyAiPrompt').onclick=async()=>{try{await navigator.clipboard.writeText(AI_PROMPT);$('aiCheckResult').textContent='AI用プロンプトをコピーしました。課題表と一緒にAIへ送ってください。'}catch{$('aiBulkInput').value=AI_PROMPT;$('aiCheckResult').textContent='クリップボードを利用できません。プロンプトは入力欄に表示しました。'}};
+$('copyCheckCode').onclick=async()=>{try{await navigator.clipboard.writeText(AI_CHECK_CODE);$('aiCheckResult').textContent='チェックコードをコピーしました。'}catch{$('aiCheckResult').textContent='コピーできませんでした。ブラウザの権限を確認してください。'}};
+$('validateAi').onclick=()=>{
+  validatedAiPlans=null;$('applyAi').disabled=true;
+  let result;
+  try{
+    const obj=JSON.parse($('aiBulkInput').value);
+    result=validateAiPlanObject(obj);
+    if(!result.ok){$('aiCheckResult').textContent='❌ 入力内容に問題があります: '+result.errors.join(' / ');return}
+    validatedAiPlans=result.plans;
+    $('aiCheckResult').textContent=`✅ ${result.plans.length}件の計画を検証しました。教科・教材・範囲・日付を確認してから一括登録してください。`;
+    $('applyAi').disabled=false;
+  }catch(e){$('aiCheckResult').textContent='❌ JSONを解析できません: '+e.message}
+};
+function validateAiPlanObject(obj){
+ const errors=[],plans=Array.isArray(obj?.plans)?obj.plans:[];
+ if(!plans.length)errors.push('plans配列がありません、または空です');
+ plans.forEach((p,i)=>{
+  const n=i+1,validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v+'T12:00:00').toLocaleDateString('sv-SE')===v;
+  if(!p||typeof p!=='object'){errors.push(`${n}件目: オブジェクトではありません`);return}
+  if(typeof p.subject!=='string'||!p.subject.trim())errors.push(`${n}件目: 教科名がありません`);
+  if(typeof p.material!=='string'||!p.material.trim())errors.push(`${n}件目: 教材名がありません`);
+  if(!['page','unit'].includes(p.unitType))errors.push(`${n}件目: unitTypeはpageまたはunit`);
+  if(!Number.isSafeInteger(p.start)||!Number.isSafeInteger(p.end)||p.start<1||p.end<p.start)errors.push(`${n}件目: 開始量・終了量が不正です`);
+  if(!validDate(p.startDate)||!validDate(p.endDate)||p.endDate<p.startDate)errors.push(`${n}件目: 日付が不正です`);
+ });
+ return {ok:errors.length===0,errors,plans};
+}
+$('applyAi').onclick=()=>{
+ if(!validatedAiPlans?.length)return;
+ if(!confirm(`${validatedAiPlans.length}件の学習計画を一括登録します。よろしいですか？`))return;
+ const newPlans=validatedAiPlans.map(x=>({id:uid(),subject:x.subject.trim(),material:x.material.trim(),unitType:x.unitType,start:x.start,end:x.end,startDate:x.startDate,endDate:x.endDate,note:typeof x.note==='string'?x.note:'',created:today(),nextUnit:x.start,tasks:[]}));
+ newPlans.forEach(p=>makeSchedule(p,p.startDate,planTotal(p)));
+ data.plans.push(...newPlans);save();$('aiBulkInput').value='';validatedAiPlans=null;$('applyAi').disabled=true;$('aiCheckResult').textContent=`🎉 ${newPlans.length}件の計画を登録しました。`;
+ render();
+};
+
+// --- Dropbox OAuth 2.0 PKCE / backup ---
+const DBX_TOKEN_KEY='studyBloom.dropbox.token';
+const DBX_PATH='/study-bloom-backup.json';
+function dbxStatus(msg){$('dropboxStatus').textContent=msg}
+function dbxToken(){try{const t=JSON.parse(sessionStorage.getItem(DBX_TOKEN_KEY)||'null');if(t&&t.access_token&&t.expires_at>Date.now()+30000)return t;return null}catch{return null}}
+function dbxButtons(){const connected=!!dbxToken();$('dropboxUpload').disabled=!connected;$('dropboxDownload').disabled=!connected;$('dropboxDisconnect').disabled=!connected}
+function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function sha256url(value){return base64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))}
+function redirectUri(){return location.origin+location.pathname}
+$('dropboxAppKey').value=data.dropboxAppKey||'';
+$('dropboxAppKey').onchange=()=>{data.dropboxAppKey=$('dropboxAppKey').value.trim();save()};
+$('dropboxConnect').onclick=async()=>{
+ const appKey=$('dropboxAppKey').value.trim();if(!appKey){dbxStatus('先にDropbox App Keyを入力してください。');return}
+ if(location.protocol!=='https:'&&location.hostname!=='localhost'){dbxStatus('Dropbox OAuth接続にはHTTPSの公開URLが必要です。GitHub Pages上で開いてください。');return}
+ try{
+  data.dropboxAppKey=appKey;save();
+  const bytes=crypto.getRandomValues(new Uint8Array(32)),verifier=base64url(bytes),state=base64url(crypto.getRandomValues(new Uint8Array(24))),challenge=await sha256url(verifier);
+  sessionStorage.setItem('studyBloom.dbx.oauth',JSON.stringify({verifier,state,redirectUri:redirectUri()}));
+  const u=new URL('https://www.dropbox.com/oauth2/authorize');
+  u.searchParams.set('client_id',appKey);u.searchParams.set('response_type','code');u.searchParams.set('code_challenge',challenge);u.searchParams.set('code_challenge_method','S256');u.searchParams.set('redirect_uri',redirectUri());u.searchParams.set('state',state);u.searchParams.set('token_access_type','online');u.searchParams.set('scope','files.content.read files.content.write');
+  location.href=u.toString();
+ }catch(e){dbxStatus('接続準備に失敗しました: '+e.message)}
+};
+async function handleDropboxCallback(){
+ const params=new URLSearchParams(location.search),code=params.get('code'),oauthError=params.get('error');
+ if(oauthError){history.replaceState({},'',redirectUri());dbxStatus('Dropbox接続がキャンセルまたは拒否されました。');return}
+ if(!code)return;
+ const state=params.get('state');let saved;
+ try{saved=JSON.parse(sessionStorage.getItem('studyBloom.dbx.oauth')||'null')}catch{}
+ history.replaceState({},'',redirectUri());
+ if(!saved||!state||state!==saved.state){dbxStatus('OAuth stateを確認できませんでした。もう一度接続してください。');return}
+ try{
+  const body=new URLSearchParams({code,grant_type:'authorization_code',client_id:$('dropboxAppKey').value.trim()||data.dropboxAppKey,code_verifier:saved.verifier,redirect_uri:saved.redirectUri});
+  const res=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+  const json=await res.json();if(!res.ok)throw new Error(json.error_description||json.error||'Token exchange failed');
+  sessionStorage.setItem(DBX_TOKEN_KEY,JSON.stringify({access_token:json.access_token,expires_at:Date.now()+(json.expires_in||14400)*1000}));
+  sessionStorage.removeItem('studyBloom.dbx.oauth');dbxStatus('✅ Dropboxに接続しました。バックアップを保存・復元できます。');dbxButtons();
+ }catch(e){dbxStatus('Dropbox認証に失敗しました: '+e.message)}
+}
+async function dbxUpload(){
+ const token=dbxToken();if(!token){dbxStatus('接続が切れています。再接続してください。');dbxButtons();return}
+ const content=JSON.stringify({...data,exportedAt:new Date().toISOString(),app:'Study Bloom'},null,2);
+ try{
+  const res=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{'Authorization':'Bearer '+token.access_token,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:DBX_PATH,mode:'overwrite',autorename:false,mute:true})},body:content});
+  const json=await res.json();if(!res.ok)throw new Error(json.error_summary||'Upload failed');
+  dbxStatus('☁️ Dropboxへ保存しました: '+(json.path_display||DBX_PATH));
+ }catch(e){dbxStatus('Dropboxへの保存に失敗しました: '+e.message)}
+}
+async function dbxDownload(){
+ const token=dbxToken();if(!token){dbxStatus('接続が切れています。再接続してください。');dbxButtons();return}
+ if(!confirm('現在の学習データをDropbox上のバックアップで置き換えます。先に必要ならJSONを書き出してください。'))return;
+ try{
+  const res=await fetch('https://content.dropboxapi.com/2/files/download',{method:'POST',headers:{'Authorization':'Bearer '+token.access_token,'Dropbox-API-Arg':JSON.stringify({path:DBX_PATH})}});
+  if(!res.ok){let msg='Download failed';try{msg=(await res.json()).error_summary||msg}catch{}throw new Error(msg)}
+  const obj=JSON.parse(await res.text());if(!Array.isArray(obj.plans)||!Array.isArray(obj.logs))throw new Error('バックアップ形式が正しくありません');
+  data={...blank(),...obj};save();$('dropboxAppKey').value=data.dropboxAppKey||$('dropboxAppKey').value;render();dbxStatus('✅ Dropboxからバックアップを復元しました。');
+ }catch(e){dbxStatus('Dropboxからの復元に失敗しました: '+e.message)}
+}
+$('dropboxUpload').onclick=dbxUpload;$('dropboxDownload').onclick=dbxDownload;
+$('dropboxDisconnect').onclick=()=>{sessionStorage.removeItem(DBX_TOKEN_KEY);dbxButtons();dbxStatus('Dropboxとの接続を解除しました。')};
+dbxButtons();
+
+startDate.value=today();endDate.value=addDays(today(),13);render();handleDropboxCallback();alert(`計画を作成しました。${total} ${unitLabel(p)}を${days}日間に配分しました。`)};
+const $=id=>document.getElementById(id);
+function render(){
+ $('todayLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+ $('goalMinutes').value=data.goal||120;
+ renderToday();renderPlans();renderProgress();renderTimerOptions();renderStats();
+}
+function renderToday(){
+ let list=data.plans.flatMap(p=>p.tasks.filter(t=>t.date===today()).map(t=>({p,t})));
+ $('todayTasks').innerHTML=list.length?list.map(({p,t})=>`<div class="day"><div class="dayhead"><div><b>${esc(p.subject)} · ${esc(p.material)}</b><div class="muted">${t.planned?`${t.from}〜${t.to} ${unitLabel(p)}（予定 ${t.planned}）`:'予定なし'} · ${esc(unitLabel(p))}</div></div><span class="tag ${t.done?'':'late'}">${t.done?'完了':`実績 ${t.actual||0}`}</span></div><label class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${p.id}','${t.id}',this.checked)"><span class="desc">今日の課題を完了にする</span></label><div class="row"><input aria-label="実績量" type="number" min="0" max="${t.planned||9999}" value="${t.actual||0}" style="width:100px;padding:7px;border:1px solid var(--line);border-radius:9px" id="actual-${t.id}"><button class="small" onclick="setActual('${p.id}','${t.id}')">実績を保存</button><span class="muted">実際に進んだ${unitLabel(p)}数</span></div></div>`).join(''):'<div class="empty">今日のTODOはありません。計画を追加してみましょう 🌷</div>';
+ let done=list.filter(x=>x.t.done).length;$('todayProgress').textContent=`${done} / ${list.length} 完了`;
+ let mins=data.logs.filter(x=>x.date===today()).reduce((s,x)=>s+x.minutes,0),planned=list.reduce((s,x)=>s+x.t.planned,0),actual=list.reduce((s,x)=>s+(x.t.actual||0),0);
+ $('cheer').textContent=list.length&&done===list.length?'🎉 今日のTODOをすべて達成！本当によく頑張ったね。':actual>planned?'🚀 予定以上に進んでいるね！その調子、素晴らしい！':mins>=data.goal?'🌟 今日の学習時間目標を達成！積み重ねが力になっているよ。':list.length&&done?'いい調子！できたことに目を向けて、残りも自分のペースで進めよう。':'焦らなくて大丈夫。まずは一つ、できるところから始めよう。';
+ $('todayMinutes').textContent=fmtMin(mins);$('timeGoalRate').textContent=Math.min(999,Math.round(mins/(data.goal||120)*100))+'%';$('allMinutes').textContent=fmtMin(data.logs.reduce((s,x)=>s+x.minutes,0));$('goalBar').style.width=Math.min(100,mins/(data.goal||120)*100)+'%';
+}
+function toggleTask(pid,tid,v){let p=data.plans.find(x=>x.id===pid),t=p.tasks.find(x=>x.id===tid);t.done=v;if(v&&t.actual===0)t.actual=t.planned;if(!v&&t.actual===t.planned)t.actual=0;recalc(p,t.date);save();render()}
+function setActual(pid,tid){let p=data.plans.find(x=>x.id===pid),t=p.tasks.find(x=>x.id===tid),v=Math.max(0,Number($('actual-'+tid).value)||0);t.actual=v;t.done=v>=t.planned&&t.planned>0;recalc(p,t.date);save();render()}
+function recalc(p,from){
+ // 実績の累積を基準に、今日以降の未完了分を残り日数へ再配分。過去分は保持。
+ let completed=p.tasks.filter(t=>t.date<=from).reduce((s,t)=>s+(t.actual||0),0);
+ let remaining=Math.max(0,planTotal(p)-completed);p.nextUnit=p.start+completed;
+ let next=addDays(from,1);
+ if(next<=p.endDate&&remaining>0)makeSchedule(p,next,remaining);
+ else if(remaining===0)p.tasks=p.tasks.filter(t=>t.date<=from);
+}
+function renderPlans(){
+ $('planList').innerHTML=data.plans.length?data.plans.map(p=>`<div class="day"><div class="row between"><b>${esc(p.subject)} · ${esc(p.material)}</b><button class="danger small" onclick="deletePlan('${p.id}')">削除</button></div><div class="muted">${p.start}〜${p.end} ${unitLabel(p)} · ${fmtDate(p.startDate)}〜${fmtDate(p.endDate)}</div><div class="muted">${esc(p.note||'')}</div><div class="progress" style="margin-top:9px"><i style="width:${Math.min(100,100*p.tasks.reduce((s,t)=>s+(t.actual||0),0)/planTotal(p))}%"></i></div><div class="muted">実績 ${p.tasks.reduce((s,t)=>s+(t.actual||0),0)} / ${planTotal(p)} ${unitLabel(p)}</div></div>`).join(''):'<div class="empty">まだ計画がありません。</div>';
+}
+function deletePlan(id){if(confirm('この計画と関連するTODOを削除しますか？学習時間記録は残ります。')){data.plans=data.plans.filter(p=>p.id!==id);save();render()}}
+function renderProgress(){
+ $('progressForms').innerHTML=data.plans.length?data.plans.map(p=>`<div class="day"><b>${esc(p.subject)} · ${esc(p.material)}</b><div class="muted">残り ${Math.max(0,planTotal(p)-p.tasks.reduce((s,t)=>s+(t.actual||0),0))} ${unitLabel(p)} / 期日 ${fmtDate(p.endDate)}</div><div class="row" style="margin-top:8px"><label class="muted">今日の実績量</label><input id="bulk-${p.id}" type="number" min="0" style="width:110px;padding:8px;border:1px solid var(--line);border-radius:9px"><button class="small primary" onclick="bulkProgress('${p.id}')">実績を反映して再計算</button></div></div>`).join(''):'<div class="empty">計画を作成すると、ここで進捗を更新できます。</div>';
+}
+function bulkProgress(id){let p=data.plans.find(x=>x.id===id),v=Math.max(0,Number($('bulk-'+id).value)||0),t=p.tasks.find(x=>x.date===today());if(!t){alert('今日のTODOがありません。');return}t.actual=v;t.done=v>=t.planned;recalc(p,today());save();render();alert('進捗を反映し、翌日以降の予定を再計算しました。')}
+function renderTimerOptions(){
+ $('timerPlan').innerHTML=data.plans.map(p=>`<option value="${p.id}">${esc(p.subject)} · ${esc(p.material)}</option>`).join('')||'<option value="">計画なし</option>';
+ updateTaskOptions();
+}
+function updateTaskOptions(){let p=data.plans.find(x=>x.id===$('timerPlan').value);$('timerTask').innerHTML=p?p.tasks.map(t=>`<option value="${t.id}">${fmtDate(t.date)} · ${t.planned} ${unitLabel(p)}</option>`).join(''):'<option value="">紐付けなし</option>'}
+$('timerPlan').onchange=updateTaskOptions;
+function startTimer(){if(startedAt)return;startedAt=Date.now();ticker=setInterval(()=>{elapsed=Math.floor((Date.now()-startedAt)/1000);$('clock').textContent=clock(elapsed)},250);$('timerStart').disabled=true}
+function clock(s){return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function stopTimer(){if(!startedAt)return;let sec=Math.floor((Date.now()-startedAt)/1000);clearInterval(ticker);startedAt=null;elapsed=0;$('clock').textContent='00:00:00';$('timerStart').disabled=false;if(sec>=5)saveLog(Math.max(1,Math.round(sec/60)));else alert('5秒未満のため記録しませんでした。')}
+function saveLog(minutes){let p=data.plans.find(x=>x.id===$('timerPlan').value),t=p?.tasks.find(x=>x.id===$('timerTask').value);data.logs.push({id:uid(),date:today(),minutes,subject:p?.subject||'自由学習',material:p?.material||'',planId:p?.id||null,taskId:t?.id||null,created:new Date().toISOString()});save();render();$('timerHint').textContent=`${minutes}分を学習記録に保存しました！`}
+$('timerStart').onclick=startTimer;$('timerStop').onclick=stopTimer;$('timerReset').onclick=()=>{if(startedAt){clearInterval(ticker);startedAt=null}elapsed=0;$('clock').textContent='00:00:00';$('timerStart').disabled=false};
+$('manualSave').onclick=()=>{let n=Number($('manualMinutes').value);if(!Number.isFinite(n)||n<=0){alert('1分以上を入力してください。');return}saveLog(Math.round(n));$('manualMinutes').value=''};
+function renderStats(){
+ let total=data.logs.reduce((s,x)=>s+x.minutes,0),days=[...new Set(data.logs.map(x=>x.date))];$('recordTotal').textContent=fmtMin(total);$('recordDays').textContent=days.length+'日';$('recordAverage').textContent=fmtMin(days.length?Math.round(total/days.length):0);
+ let subs={};data.logs.forEach(x=>subs[x.subject]=(subs[x.subject]||0)+x.minutes);let max=Math.max(1,...Object.values(subs));
+ $('subjectStats').innerHTML=Object.keys(subs).length?Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="barrow"><span class="name">${esc(n)}</span><div class="progress"><i style="width:${v/max*100}%"></i></div><b>${fmtMin(v)}</b></div>`).join(''):'<div class="empty">記録がまだありません。</div>';
+ let daily={};data.logs.forEach(x=>daily[x.date]=(daily[x.date]||0)+x.minutes);$('dailyStats').innerHTML=Object.keys(daily).length?Object.entries(daily).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14).map(([d,v])=>`<div class="barrow"><span class="name">${fmtDate(d)}</span><div class="progress"><i style="width:${Math.min(100,v/(data.goal||120)*100)}%"></i></div><b>${fmtMin(v)}</b></div>`).join(''):'<div class="empty">学習記録が追加されると表示されます。</div>';
+ $('recordList').innerHTML=data.logs.length?[...data.logs].sort((a,b)=>b.created.localeCompare(a.created)).map(x=>`<div class="record"><div><b>${esc(x.subject)}</b><div class="muted">${fmtDate(x.date)} ${esc(x.material||'')}</div></div><div class="row"><b>${fmtMin(x.minutes)}</b><button class="danger small" onclick="deleteLog('${x.id}')">削除</button></div></div>`).join(''):'<div class="empty">学習記録はありません。</div>';
+}
+function deleteLog(id){if(confirm('この学習記録を削除しますか？')){data.logs=data.logs.filter(x=>x.id!==id);save();render()}}
+function clearRecords(){if(confirm('学習記録をすべて削除しますか？')){data.logs=[];save();render()}}
+$('goalMinutes').onchange=()=>{data.goal=Math.max(1,Number($('goalMinutes').value)||120);save();render()};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString(),app:'Study Bloom'},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`study-bloom-backup-${today()}.json`;a.click();URL.revokeObjectURL(a.href);$('backupStatus').textContent='バックアップを書き出しました。'};
+$('importBtn').onclick=async()=>{let f=$('importFile').files[0];if(!f){alert('JSONファイルを選択してください。');return}try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.plans)||!Array.isArray(obj.logs))throw Error();if(!confirm('現在のデータを置き換えて読み込みます。よろしいですか？'))return;data={...blank(),...obj};save();render();$('backupStatus').textContent='読み込みが完了しました。'}catch(e){alert('JSONファイルを読み込めませんでした。Study Bloomのバックアップか確認してください。')}};
+function captureDay(){
+ let entries=data.plans.flatMap(p=>p.tasks.filter(t=>t.date===today()).map(t=>({p,t})));
+ let canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=1200;canvas.height=Math.max(650,260+entries.length*135);
+ let g=ctx.createLinearGradient(0,0,1200,canvas.height);g.addColorStop(0,'#e7f3ef');g.addColorStop(1,'#edf0fa');ctx.fillStyle=g;ctx.fillRect(0,0,1200,canvas.height);
+ ctx.fillStyle='#294958';ctx.font='bold 48px sans-serif';ctx.fillText('Study Bloom',65,85);ctx.font='24px sans-serif';ctx.fillStyle='#5f7880';ctx.fillText(new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}),68,130);
+ ctx.fillStyle='#ffffff';roundRect(ctx,55,170,1090,canvas.height-220,28);ctx.fill();
+ ctx.fillStyle='#315968';ctx.font='bold 30px sans-serif';ctx.fillText('今日の学習課題',90,230);
+ if(!entries.length){ctx.font='25px sans-serif';ctx.fillStyle='#71858b';ctx.fillText('今日の課題はありません。',90,300)}
+ entries.forEach(({p,t},i)=>{let y=295+i*130;ctx.fillStyle=t.done?'#e7f4ed':'#f4f7fa';roundRect(ctx,85,y,1030,105,18);ctx.fill();ctx.fillStyle='#294958';ctx.font='bold 27px sans-serif';ctx.fillText(`${p.subject}  /  ${p.material}`,115,y+40);ctx.font='21px sans-serif';ctx.fillStyle='#617981';ctx.fillText(`${t.planned} ${unitLabel(p)}予定　｜　実績 ${t.actual||0}　｜　${t.done?'✓ 完了':'□ 未完了'}`,115,y+76)});
+ let mins=data.logs.filter(x=>x.date===today()).reduce((s,x)=>s+x.minutes,0),y=canvas.height-80;ctx.fillStyle='#547e79';ctx.font='bold 23px sans-serif';ctx.fillText(`今日の学習時間：${fmtMin(mins)}　　　Study Bloom 🌿`,85,y);
+ canvas.toBlob(blob=>{let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`study-bloom-${today()}.png`;a.click();URL.revokeObjectURL(url);$('photoResult').innerHTML='<p class="muted">📷 今日の課題画像をPNGで保存しました。</p>'});
+}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);c.closePath()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+startDate.value=today();endDate.value=addDays(today(),13);render();handleDropboxCallback();
+</script>
+</body></html>
